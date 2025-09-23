@@ -2,7 +2,7 @@ const express=require("express");
 const bodyParser=require("body-parser");
 
 var app=express();
-
+app.use(express.json());
 app.set("view engine","ejs");
 app.use(express.static('public'));
 app.use(express.urlencoded({extended:true}));
@@ -21,10 +21,25 @@ app.post("/",function(req,res){
     res.redirect("/")
 });
 
+
+
+app.put("/edit",(req,res)=>{
+    const index=req.body.index;
+    const   newTask=req.body.newTask;
+
+    if(index>=0 && index<items.length){
+        items[index]=newTask;
+        res.status(200).json({message:"Updates successfully"});
+    }
+    else{
+        res.status(400).json({message:"Invalid "});
+    }
+})
+
 app.post("/delete", function (req, res) {
-    const index = req.body.taskIndex; // index comes from hidden input
-    items.splice(index, 1);           // remove 1 item at that index
-    res.redirect("/");                // reload updated list
+    const index = req.body.taskIndex; 
+    items.splice(index, 1);           
+    res.redirect("/");               
 });
 
 
